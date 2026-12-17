@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" fill="none">
+  <rect width="800" height="600" fill="#14355E"/>
+  <circle cx="400" cy="300" r="180" fill="#C9972B" opacity="0.15"/>
+  <text x="400" y="280" font-family="Fredoka, sans-serif" font-size="24" fill="#FBF7EE" text-anchor="middle">[gerald-2.jpg]</text>
+  <text x="400" y="320" font-family="Nunito, sans-serif" font-size="16" fill="#D4D4D4" text-anchor="middle">Vet Gerald photo — replace with photo</text>
+</svg>
