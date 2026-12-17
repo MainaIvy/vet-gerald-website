@@ -106,7 +106,7 @@ h1, h2, h3, p {
   color: #9C6E16;
   line-height: 1.2;
 }
-/* Photo placeholder shown until /images/gerald-2.jpg exists */
+/* Photo placeholder shown if /images/gerald-2.jpg fails to load */
 .meet-photo-placeholder {
   background: linear-gradient(160deg, #EAF2FA 0%, #D7E5F2 55%, #C9DCEC 100%);
 }

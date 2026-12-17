@@ -371,9 +371,11 @@ export default function Landing() {
               <div className="flex justify-center lg:justify-end relative">
                 <img
                   src="/images/hero-dogs.jpg"
-                  alt="Vet Gerald examining a happy dog"
+                  alt="Three happy dogs playing together"
                   className="w-full max-w-lg h-auto lg:h-[560px] object-cover rounded-3xl shadow-2xl"
-                  loading="lazy"
+                  width="800"
+                  height="600"
+                  loading="eager"
                   onLoad={(e) => {
                     const ph = e.target.parentElement.querySelector('.hero-photo-placeholder')
                     if (ph) ph.style.display = 'none'
@@ -411,10 +413,12 @@ export default function Landing() {
               ) : (
                 <img
                   src="/images/gerald-2.jpg"
-                  onError={() => setPhotoFailed(true)}
                   alt="Vet Gerald with a dog"
-                  className="relative z-10 w-full aspect-[4/5] object-cover rounded-[2rem] shadow-2xl border-4 border-white"
+                  className="relative z-10 w-full aspect-[1/1] object-cover rounded-[2rem] shadow-2xl border-4 border-white"
+                  width="400"
+                  height="400"
                   loading="lazy"
+                  onError={() => setPhotoFailed(true)}
                 />
               )}
             </div>
@@ -575,6 +579,8 @@ export default function Landing() {
                       alt={item.name}
                       className="w-full h-full object-cover"
                       loading="lazy"
+                      width="300"
+                      height="300"
                       onLoad={(e) => {
                         const ph = e.target.parentElement.querySelector('.shop-photo-placeholder')
                         if (ph) ph.style.display = 'none'

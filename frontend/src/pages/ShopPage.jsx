@@ -20,39 +20,39 @@ const waMessage = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
 
 const SHOP_PRODUCTS = [
   {
-    key: 'pet-accessories',
-    name: 'Pet accessories',
-    description: 'Collars, leads, bowls, toys and beds.',
-    icon: <ShoppingCart className="w-8 h-8" />,
+    key: 'collars',
+    name: 'Collars',
+    price: 'KES 200.00',
+    description: 'Different collars for both large and small dogs.',
+    image: '/images/shop/collars.jpg',
+  },
+  {
+    key: 'dog-deshedders',
+    name: 'Dog deshedders',
+    price: 'KES 650.00',
+    description: 'Different deshedders from different coats of dogs.',
+    image: '/images/shop/deshedders.jpg',
+  },
+  {
+    key: 'pet-toys-accessories',
+    name: 'Pet toys and accessories',
+    price: 'KES 400.00',
+    description: 'All pet toys and accessories. Deshedders and nail clippers.',
     image: undefined,
   },
   {
-    key: 'broken-rice',
-    name: 'Broken rice',
-    description: 'Quality broken rice.',
-    icon: <RiceIcon className="w-8 h-8" />,
-    image: undefined,
+    key: 'collar-with-leash',
+    name: 'Collar with Leash',
+    price: 'KES 1,000.00',
+    description: 'Strong and durable leash with collar.',
+    image: '/images/shop/leash.jpg',
   },
   {
-    key: 'chicken-feet-heads',
-    name: 'Chicken feet and heads',
-    description: 'Chicken feet and heads.',
-    icon: <ChickenIcon className="w-8 h-8" />,
-    image: undefined,
-  },
-  {
-    key: 'commercial-dog-food',
-    name: 'Commercial dog food',
-    description: 'Complete commercial dog food.',
-    icon: <DogFoodIcon className="w-8 h-8" />,
-    image: undefined,
-  },
-  {
-    key: 'commercial-cat-food',
-    name: 'Commercial cat food',
-    description: 'Complete commercial cat food.',
-    icon: <CatFoodIcon className="w-8 h-8" />,
-    image: undefined,
+    key: 'harness',
+    name: 'Harness',
+    price: 'KES 1,100.00',
+    description: 'Strong harness adjustable with different sizes for dogs.',
+    image: '/images/shop/harness.jpg',
   },
 ]
 
@@ -82,49 +82,6 @@ const ScrollReveal = ({ children, delay = 0 }) => {
 
   const cls = 'reveal' + (revealed.current ? ' revealed' : '')
   return <div ref={ref} className={cls}>{children}</div>
-}
-
-function RiceIcon({ className }) {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <path d="M8 8L20 8L14 18Z" stroke="#8C8376" strokeWidth="2.5" strokeLinejoin="round" fill="none"/>
-      <circle cx="11" cy="11" r="1.5" fill="#8C8376"/>
-      <circle cx="14" cy="14" r="1.5" fill="#8C8376"/>
-      <circle cx="17" cy="11" r="1.5" fill="#8C8376"/>
-    </svg>
-  )
-}
-function ChickenIcon({ className }) {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <circle cx="12" cy="12" r="5" stroke="#23221F" strokeWidth="2.5"/>
-      <circle cx="18" cy="12" r="5" stroke="#23221F" strokeWidth="2.5"/>
-      <path d="M10 20L15 24L20 20" stroke="#8C8376" strokeWidth="2.5" strokeLinejoin="round" fill="none"/>
-      <path d="M14 24L14 28" stroke="#8C8376" strokeWidth="2.5" strokeLinecap="round"/>
-      <path d="M20 24L20 28" stroke="#8C8376" strokeWidth="2.5" strokeLinecap="round"/>
-    </svg>
-  )
-}
-function DogFoodIcon({ className }) {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <rect width="14" height="18" x="7" y="6" rx="4" stroke="#8C8376" strokeWidth="2.5" fill="none"/>
-      <path d="M7 6L14 2L21 6" stroke="#8C8376" strokeWidth="2.5" strokeLinejoin="round" fill="none"/>
-      <circle cx="11" cy="14" r="1.5" fill="#FBF7EE"/>
-      <circle cx="17" cy="14" r="1.5" fill="#FBF7EE"/>
-    </svg>
-  )
-}
-function CatFoodIcon({ className }) {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <rect width="14" height="18" x="7" y="6" rx="4" stroke="#8C8376" strokeWidth="2.5" fill="none"/>
-      <path d="M7 6L14 2L21 6" stroke="#8C8376" strokeWidth="2.5" strokeLinejoin="round" fill="none"/>
-      <path d="M12 12Q14 10 16 12" stroke="#8C8376" strokeWidth="2.5" fill="none"/>
-      <circle cx="13" cy="16" r="1.5" fill="#FBF7EE"/>
-      <circle cx="19" cy="16" r="1.5" fill="#FBF7EE"/>
-    </svg>
-  )
 }
 
 export default function ShopPage() {
@@ -175,6 +132,24 @@ export default function ShopPage() {
           </div>
         </section>
 
+        {/* Shop banner */}
+        <section className="px-4 pt-0 pb-16 bg-[#FBF7EE]">
+          <div className="container max-w-6xl mx-auto">
+            <ScrollReveal delay={200}>
+              <div className="flex justify-center">
+                <img
+                  src="/images/shop/display.jpg"
+                  alt="Gerry's Pet Shop products on display"
+                  className="w-full max-w-3xl h-auto object-cover rounded-3xl shadow-2xl border-4 border-white"
+                  width="800"
+                  height="400"
+                  loading="lazy"
+                />
+              </div>
+            </ScrollReveal>
+          </div>
+        </section>
+
         {/* Product grid */}
         <section id="products" className="section-premium section-light-blue">
           <ScrollReveal delay={200}>
@@ -188,6 +163,8 @@ export default function ShopPage() {
                         alt={item.name}
                         className="w-full h-48 object-cover rounded-2xl mb-6"
                         loading="lazy"
+                        width="400"
+                        height="300"
                       />
                     ) : (
                       <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 bg-[#FBF7EE] border border-[#E8E2D8] mx-auto">
@@ -195,6 +172,7 @@ export default function ShopPage() {
                       </div>
                     )}
                     <h3 className="text-xl font-bold text-[#14355E] mb-3">{item.name}</h3>
+                    <p className="text-[#C9972B] font-bold text-base mb-2">{item.price}</p>
                     <p className="text-[#5A544D] text-base mb-6 flex-1 leading-relaxed">{item.description}</p>
                     <a
                       href={waMessage(`Hi Vet Gerald, I\u2019d like to order ${item.name}.`)}
