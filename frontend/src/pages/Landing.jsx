@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { api } from '../lib/api'
 import {
   Brush,
   MessageCircle,
@@ -273,12 +272,6 @@ export default function Landing() {
   const [photoFailed, setPhotoFailed] = useState(false)
   const location = useLocation()
   const sectionRefs = useRef({})
-
-  useEffect(() => {
-    api.get('/api/services/')
-      .then(() => {})
-      .catch(() => {})
-  }, [])
 
   // Arriving from another page with a hash (e.g. /shop header links): scroll to the section.
   // Runs after mount so it wins over the router-level scroll-to-top.
