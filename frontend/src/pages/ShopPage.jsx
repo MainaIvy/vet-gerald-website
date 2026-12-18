@@ -66,7 +66,7 @@ export default function ShopPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF7EE] text-[#23221F] pb-20">
+    <div className="min-h-screen bg-[#FBF7EE] text-[#23221F] pb-20 md:pb-0">
       <Header currentPage="shop" />
       <EmergencyStrip />
 
