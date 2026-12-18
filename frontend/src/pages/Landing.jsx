@@ -289,23 +289,23 @@ export default function Landing() {
                 <p className="text-[#5A544D] text-lg lg:text-xl mb-8 max-w-xl leading-relaxed font-light">
                   House calls and clinic visits for your dogs and cats, plus emergency call-outs day and night.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4">
+                <div className="flex flex-col sm:flex-row gap-3 mb-4">
                   <a
                     href={waMessage('Hi Vet Gerald, I\u2019d like to book a house call.')}
-                    className="btn-navy-blue px-8 py-4 text-xl font-bold w-full sm:w-auto shadow-xl text-center"
+                    className="btn-gold px-6 py-4 text-lg font-bold w-full sm:w-auto shadow-xl text-center min-h-[48px]"
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Book a House Call
+                    Book on WhatsApp
                   </a>
                   <a
                     href="/shop"
-                    className="btn-gold px-8 py-4 text-xl font-bold w-full sm:w-auto shadow-lg text-center"
+                    className="btn-outline-navy-blue px-6 py-3 text-base font-bold w-full sm:w-auto shadow-lg text-center min-h-[48px]"
                   >
-                    Visit the Pet Shop
+                    Pet Shop
                   </a>
                 </div>
-                <div className="flex flex-wrap items-center gap-4 mt-6">
+                <div className="flex flex-wrap items-center gap-3 mt-4">
                   <span className="badge badge-open">Open 24 hours</span>
                   <a
                     href="https://share.google/oUHMptzoVYxF1vXX2"
@@ -326,8 +326,8 @@ export default function Landing() {
                   className="w-full max-w-lg h-auto lg:h-[560px] object-cover rounded-3xl shadow-2xl"
                   width="800"
                   height="600"
-                  loading="eager"
-                  fetchpriority="high"
+                  loading="lazy"
+                  decoding="async"
                   onLoad={(e) => {
                     const ph = e.target.parentElement.querySelector('.hero-photo-placeholder')
                     if (ph) ph.style.display = 'none'

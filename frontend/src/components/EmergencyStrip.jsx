@@ -19,7 +19,7 @@ export default function EmergencyStrip() {
           </a>
           <a
             href={waMessage('EMERGENCY I need an urgent vet call-out. Please respond ASAP.')}
-            className="emergency-btn"
+            className="emergency-btn hidden md:inline-flex"
             target="_blank"
             rel="noreferrer"
           >

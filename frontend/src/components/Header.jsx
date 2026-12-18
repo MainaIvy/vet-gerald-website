@@ -1,9 +1,10 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useEffect, useState } from 'react'
-import { Menu, X, MessageCircle } from 'lucide-react'
+import { Menu, X, MessageCircle, Phone } from 'lucide-react'
 import LogoMark from '../assets/vet-gerald-mark.svg'
 
 const WHATSAPP_NUMBER = '254796000868'
+const PHONE_NUMBER = '+254796000868'
 
 // Landing sections, in page order. Ids must match the section ids in Landing.jsx.
 const SECTION_IDS = ['hero', 'about', 'services', 'house-calls', 'shop-teaser', 'contact']
@@ -14,6 +15,16 @@ export default function Header({ currentPage }) {
   const navigate = useNavigate()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('hero')
+
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => { document.body.style.overflow = '' }
+  }, [mobileMenuOpen])
 
   // Scroll-spy: highlight the nav link of the section occupying the most of the
   // viewport below the sticky header. Edge cases: very top -> first section,
@@ -100,10 +111,12 @@ export default function Header({ currentPage }) {
     setMobileMenuOpen(false)
   }
 
+  const closeMobileMenu = () => setMobileMenuOpen(false)
+
   return (
     <>
-      {/* Floating WhatsApp */}
-      <div className="fab-whatsapp">
+      {/* Floating WhatsApp (desktop only) */}
+      <div className="fab-whatsapp hidden md:block">
         <a
           href={waMessage('Hi Vet Gerald, The Animal Dr, I have a question.')}
           target="_blank"
@@ -116,14 +129,36 @@ export default function Header({ currentPage }) {
         </a>
       </div>
 
+      {/* Sticky Action Bar (mobile only) */}
+      <div className="md:hidden sticky-action-bar">
+        <a
+          href={`tel:${PHONE_NUMBER}`}
+          className="action-btn action-btn-call"
+          aria-label="Call Now"
+        >
+          <Phone className="w-5 h-5" aria-hidden="true" />
+          <span>Call</span>
+        </a>
+        <a
+          href={waMessage('Hello Vet Gerald, I need help with my pet.')}
+          className="action-btn action-btn-whatsapp"
+          target="_blank"
+          rel="noreferrer"
+          aria-label="WhatsApp Vet Gerald"
+        >
+          <MessageCircle className="w-5 h-5" aria-hidden="true" />
+          <span>WhatsApp</span>
+        </a>
+      </div>
+
       {/* Mobile Menu Overlay */}
       {mobileMenuOpen && (
-        <div className="mobile-menu-overlay visible" onClick={() => setMobileMenuOpen(false)} />
+        <div className="mobile-menu-overlay visible" onClick={closeMobileMenu} />
       )}
 
       {/* Mobile Menu */}
       <aside className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
-        <button onClick={() => setMobileMenuOpen(false)} className="absolute top-4 right-4 flex items-center justify-center w-11 h-11 text-[#5A544D] hover:text-[#14355E]" aria-label="Close menu">
+        <button onClick={closeMobileMenu} className="absolute top-4 right-4 flex items-center justify-center w-11 h-11 text-[#5A544D] hover:text-[#14355E]" aria-label="Close menu">
           <X className="w-6 h-6" />
         </button>
         <nav className="space-y-4 mt-8">
@@ -141,16 +176,84 @@ export default function Header({ currentPage }) {
                 if (item.section === 'shop') {
                   e.preventDefault()
                   navigate('/shop')
-                  setMobileMenuOpen(false)
+                  closeMobileMenu()
                 } else {
                   handleNavClick(item.section, e)
                 }
               }}
-              className={`w-full text-left py-3 px-2 text-lg font-medium transition ${isActive(item.section) ? 'text-[#14355E]' : 'text-[#5A544D] hover:text-[#14355E]'}`}
+              className={`w-full text-left py-3 px-2 text-lg font-medium transition ${isActive(item.section) ? 'text-[#14355E]' : 'text-[#5A544D] hover:text-[#14355E]'} min-h-[44px]`}
             >
               {item.label}
             </button>
           ))}
+          <a
+            href={`tel:${PHONE_NUMBER}`}
+            className="block w-full text-center py-4 px-4 text-lg font-bold text-[#FBF7EE] bg-[#14355E] rounded-xl mt-4 min-h-[48px] flex items-center justify-center gap-2"
+            aria-label="Call Now from menu"
+          >
+            <Phone className="w-5 h-5" aria-hidden="true" />
+            Call Now
+          </a>
+        </nav>
+      </aside>
+
+      {/* Floating WhatsApp (desktop only) */}
+      <div className="fab-whatsapp hidden md:block">
+        <a
+          href={waMessage('Hi Vet Gerald, The Animal Dr, I have a question.')}
+          target="_blank"
+          rel="noreferrer"
+          className="fab-btn"
+          aria-label="WhatsApp Vet Gerald"
+        >
+          <MessageCircle className="w-5 h-5" />
+          <span className="fab-text">WhatsApp</span>
+        </a>
+      </div>
+
+      {/* Mobile Menu Overlay */}
+      {mobileMenuOpen && (
+        <div className="mobile-menu-overlay visible" onClick={closeMobileMenu} />
+      )}
+
+      {/* Mobile Menu */}
+      <aside className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
+        <button onClick={closeMobileMenu} className="absolute top-4 right-4 flex items-center justify-center w-11 h-11 text-[#5A544D] hover:text-[#14355E]" aria-label="Close menu">
+          <X className="w-6 h-6" />
+        </button>
+        <nav className="space-y-4 mt-8">
+          {[
+            { section: 'hero', label: 'Home' },
+            { section: 'about', label: 'Meet Vet Gerald' },
+            { section: 'services', label: 'Services' },
+            { section: 'house-calls', label: 'House Calls' },
+            { section: 'shop-teaser', label: "Gerry's Pet Shop" },
+            { section: 'contact', label: 'Contact' },
+          ].map((item) => (
+            <button
+              key={item.section}
+              onClick={(e) => {
+                if (item.section === 'shop') {
+                  e.preventDefault()
+                  navigate('/shop')
+                  closeMobileMenu()
+                } else {
+                  handleNavClick(item.section, e)
+                }
+              }}
+              className={`w-full text-left py-3 px-2 text-lg font-medium transition ${isActive(item.section) ? 'text-[#14355E]' : 'text-[#5A544D] hover:text-[#14355E]'} min-h-[44px]`}
+            >
+              {item.label}
+            </button>
+          ))}
+          <a
+            href={`tel:${PHONE_NUMBER}`}
+            className="block w-full text-center py-4 px-4 text-lg font-bold text-[#FBF7EE] bg-[#14355E] rounded-xl mt-4 min-h-[48px] flex items-center justify-center gap-2"
+            aria-label="Call Now from menu"
+          >
+            <Phone className="w-5 h-5" aria-hidden="true" />
+            Call Now
+          </a>
         </nav>
       </aside>
 

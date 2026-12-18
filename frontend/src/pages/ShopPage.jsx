@@ -113,24 +113,24 @@ export default function ShopPage() {
         <section id="products" className="section-premium section-light-blue">
           <ScrollReveal delay={200}>
             <div className="container">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 gap-4">
                 {PRODUCTS.map((item, i) => (
-                  <div key={item.id} className="card-premium p-6 flex flex-col" style={{ animationDelay: `${i * 80}ms` }}>
+                  <div key={item.id} className="card-premium p-4 flex flex-col" style={{ animationDelay: `${i * 80}ms` }}>
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-48 object-cover rounded-2xl mb-6"
+                      className="w-full h-40 object-cover rounded-xl mb-4"
                       loading="lazy"
                       decoding="async"
                       width="400"
                       height="300"
                     />
-                    <h3 className="text-xl font-bold text-[#14355E] mb-3">{item.name}</h3>
-                    {SHOW_PRICES && <p className="text-[#C9972B] font-bold text-base mb-2">KES {item.price.toLocaleString()}</p>}
-                    <p className="text-[#5A544D] text-base mb-6 flex-1 leading-relaxed">{item.shortDescription}</p>
+                    <h3 className="text-lg font-bold text-[#14355E] mb-2">{item.name}</h3>
+                    {SHOW_PRICES && <p className="text-[#C9972B] font-bold text-sm mb-2">KES {item.price.toLocaleString()}</p>}
+                    <p className="text-[#5A544D] text-sm mb-4 flex-1 leading-relaxed">{item.shortDescription}</p>
                     <a
                       href={waMessage(`Hi Vet Gerald, I\u2019d like to order ${item.name}.`)}
-                      className="inline-flex items-center justify-center gap-2 btn-gold w-full py-3.5 text-sm font-bold shadow-sm"
+                      className="inline-flex items-center justify-center gap-2 btn-gold w-full py-3 text-sm font-bold shadow-sm min-h-[44px]"
                       target="_blank"
                       rel="noreferrer"
                     >

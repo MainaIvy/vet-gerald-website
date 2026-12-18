@@ -131,10 +131,13 @@ h1, h2, h3, p {
   border-radius: 20px;
   border-top: 4px solid transparent;
   box-shadow: 0 4px 20px -6px rgba(20, 53, 94, 0.10), 0 2px 8px -4px rgba(35, 34, 31, 0.06);
-  padding: 1.75rem;
+  padding: 1.25rem;
   display: flex;
   flex-direction: column;
   transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
+}
+@media (min-width: 640px) {
+  .service-card { padding: 1.75rem; }
 }
 .service-card:hover {
   transform: translateY(-6px);
@@ -468,6 +471,89 @@ h1, h2, h3, p {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* Sticky Action Bar (mobile only) */
+.sticky-action-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  display: flex;
+  background: #FBF7EE;
+  border-top: 1px solid #E8E2D8;
+  z-index: 1000;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+}
+.action-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+.action-btn-call {
+  background: #14355E;
+  color: #FBF7EE;
+}
+.action-btn-call:hover {
+  background: #0e2a48;
+}
+.action-btn-whatsapp {
+  background: #C9972B;
+  color: #14355E;
+}
+.action-btn-whatsapp:hover {
+  background: #b58524;
+}
+.action-btn svg {
+  flex-shrink: 0;
+}
+
+/* Mobile tap targets: ensure minimum 44px */
+@media (max-width: 640px) {
+  a, button, [role="button"] {
+    min-height: 44px;
+  }
+  body {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  html {
+    overflow-x: hidden;
+  }
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Emergency strip mobile compact */
+@media (max-width: 640px) {
+  .emergency-strip {
+    padding: 6px 12px;
+  }
+  .emergency-strip-inner {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+  .emergency-strip-text {
+    font-size: 0.75rem;
+  }
+  .emergency-btn {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
 }
 
 /* Inputs */
