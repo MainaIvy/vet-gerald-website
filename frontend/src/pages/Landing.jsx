@@ -320,26 +320,30 @@ export default function Landing() {
             </ScrollReveal>
             <ScrollReveal delay={400}>
               <div className="flex justify-center lg:justify-end relative">
-                <img
-                  src="/images/hero-dogs.webp"
-                  alt="Three happy dogs playing together"
-                  className="w-full max-w-lg h-auto lg:h-[560px] object-cover rounded-3xl shadow-2xl"
-                  width="800"
-                  height="600"
-                  loading="lazy"
-                  decoding="async"
-                  onLoad={(e) => {
-                    const ph = e.target.parentElement.querySelector('.hero-photo-placeholder')
-                    if (ph) ph.style.display = 'none'
-                  }}
-                  onError={(e) => {
-                    e.target.style.display = 'none'
-                    const ph = e.target.parentElement.querySelector('.hero-photo-placeholder')
-                    if (ph) ph.style.display = 'flex'
-                  }}
-                />
-                <div className="hero-photo-placeholder absolute inset-0 flex items-center justify-center bg-gradient-to-b from-[#E6EEF7] to-[#FBF7EE] rounded-3xl shadow-2xl" style={{ display: 'none' }}>
-                  <PawPrint className="w-24 h-24 text-[#2E6F95]" aria-hidden="true" />
+                <div className="relative w-full max-w-lg lg:max-w-md">
+                  <div className="absolute inset-0 bg-gradient-to-b from-[#14355E]/06 to-[#14355E]/08 rounded-3xl pointer-events-none" aria-hidden="true"></div>
+                  <img
+                    src="/images/hero-dogs.webp"
+                    alt="Three happy dogs playing together"
+                    className="relative w-full h-auto lg:h-[560px] max-h-[260px] lg:max-h-none object-cover object-center rounded-3xl border-2 border-[#C9972B] shadow-[0_20px_40px_-12px_rgba(20,53,94,0.25)] contrast-105 saturate-105"
+                    style={{ objectPosition: 'center 20%' }}
+                    width="800"
+                    height="600"
+                    loading="lazy"
+                    decoding="async"
+                    onLoad={(e) => {
+                      const ph = e.target.parentElement.querySelector('.hero-photo-placeholder')
+                      if (ph) ph.style.display = 'none'
+                    }}
+                    onError={(e) => {
+                      e.target.style.display = 'none'
+                      const ph = e.target.parentElement.querySelector('.hero-photo-placeholder')
+                      if (ph) ph.style.display = 'flex'
+                    }}
+                  />
+                  <div className="hero-photo-placeholder absolute inset-0 flex items-center justify-center bg-gradient-to-b from-[#E6EEF7] to-[#FBF7EE] rounded-3xl shadow-2xl" style={{ display: 'none' }}>
+                    <PawPrint className="w-24 h-24 text-[#2E6F95]" aria-hidden="true" />
+                  </div>
                 </div>
               </div>
             </ScrollReveal>
@@ -352,28 +356,31 @@ export default function Landing() {
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-              <div aria-hidden="true" className="absolute -top-5 -left-5 w-full h-full rounded-[2.5rem] bg-[#D7E5F2] -rotate-2"></div>
-              {photoFailed ? (
-                <div
-                  className="meet-photo-placeholder relative z-10 w-full aspect-[4/5] rounded-[2rem] shadow-2xl border-4 border-white flex flex-col items-center justify-center gap-4 text-center px-6"
-                  role="img"
-                  aria-label="Photo of Vet Gerald coming soon"
-                >
-                  <PawPrint className="w-16 h-16 text-[#2E6F95]" aria-hidden="true" />
-                  <p className="text-[#14355E] font-semibold text-lg">Photo of Vet Gerald coming soon</p>
-                </div>
-              ) : (
-                <img
-                  src="/images/gerald-2.webp"
-                  alt="Vet Gerald with a dog"
-                  className="relative z-10 w-full aspect-[1/1] object-cover rounded-[2rem] shadow-2xl border-4 border-white"
-                  width="400"
-                  height="400"
-                  loading="lazy"
-                  decoding="async"
-                  onError={() => setPhotoFailed(true)}
-                />
-              )}
+              <div className="absolute -top-4 -left-4 -right-4 -bottom-4 bg-[#E6EEF7]/80 rounded-t-full blur-2xl opacity-60" aria-hidden="true"></div>
+              <div className="relative z-10 rounded-t-full overflow-hidden ring-2 ring-[#C9972B]/50 bg-white">
+                {photoFailed ? (
+                  <div
+                    className="meet-photo-placeholder relative w-full aspect-[4/5] flex flex-col items-center justify-center gap-4 text-center px-6"
+                    role="img"
+                    aria-label="Photo of Vet Gerald coming soon"
+                  >
+                    <PawPrint className="w-16 h-16 text-[#2E6F95]" aria-hidden="true" />
+                    <p className="text-[#14355E] font-semibold text-lg">Photo of Vet Gerald coming soon</p>
+                  </div>
+                ) : (
+                  <img
+                    src="/images/gerald-2.webp"
+                    alt="Vet Gerald with a dog"
+                    className="w-full aspect-[4/5] object-cover object-center contrast-105 saturate-105"
+                    style={{ objectPosition: 'center 15%' }}
+                    width="400"
+                    height="500"
+                    loading="lazy"
+                    decoding="async"
+                    onError={() => setPhotoFailed(true)}
+                  />
+                )}
+              </div>
             </div>
             <div>
               <PReveal>
