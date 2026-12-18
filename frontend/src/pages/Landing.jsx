@@ -356,11 +356,11 @@ export default function Landing() {
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-              <div className="absolute -top-4 -left-4 -right-4 -bottom-4 bg-[#E6EEF7]/80 rounded-t-full blur-2xl opacity-60" aria-hidden="true"></div>
-              <div className="relative z-10 rounded-t-full overflow-hidden ring-2 ring-[#C9972B]/50 bg-white">
+              <div className="absolute -bottom-8 -left-8 w-full h-full max-w-lg lg:max-w-none bg-[#E6EEF7] rounded-3xl -rotate-3 blur-2xl opacity-60" aria-hidden="true"></div>
+              <div className="relative z-10 rounded-3xl overflow-hidden border-6 border-white shadow-2xl bg-white">
                 {photoFailed ? (
                   <div
-                    className="meet-photo-placeholder relative w-full aspect-square flex flex-col items-center justify-center gap-4 text-center px-6"
+                    className="meet-photo-placeholder relative w-full aspect-square lg:aspect-[4/5] flex flex-col items-center justify-center gap-4 text-center px-6"
                     role="img"
                     aria-label="Photo of Vet Gerald coming soon"
                   >
@@ -371,10 +371,10 @@ export default function Landing() {
                   <img
                     src="/images/gerald-scrubs.jpg"
                     alt="Vet Gerald, The Animal Dr, in his scrubs"
-                    className="w-full aspect-square object-cover object-center contrast-105 saturate-105"
+                    className="w-full aspect-square lg:aspect-[4/5] object-cover object-center contrast-105 saturate-105"
                     style={{ objectPosition: 'center 20%' }}
                     width="1200"
-                    height="1200"
+                    height="1500"
                     loading="lazy"
                     decoding="async"
                     onError={() => setPhotoFailed(true)}
