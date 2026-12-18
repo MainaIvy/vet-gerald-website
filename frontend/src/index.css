@@ -271,8 +271,25 @@ h1, h2, h3, p {
 @media (max-width: 1100px) {
   .header-brand-tagline { font-size: 0.62rem; }
 }
-@media (max-width: 600px) {
-  .header-brand-tagline { display: none; }
+@media (max-width: 640px) {
+  .header-brand-tagline {
+    font-size: 0.7rem;
+    line-height: 1;
+    color: #8C6310;
+  }
+  .header-brand-name {
+    font-size: 1rem;
+  }
+  .header-brand-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .header-brand-text > span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .container {
@@ -398,6 +415,7 @@ h1, h2, h3, p {
 .fab-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
   min-height: 48px;
   padding: 0.75rem 1.25rem;
@@ -411,6 +429,20 @@ h1, h2, h3, p {
 .fab-btn:hover {
   background-color: #b58524;
 }
+.fab-text {
+  display: inline;
+}
+@media (max-width: 640px) {
+  .fab-btn {
+    min-width: 52px;
+    min-height: 52px;
+    padding: 0;
+    border-radius: 50%;
+  }
+  .fab-text {
+    display: none;
+  }
+}
 /* Floating WhatsApp */
 .fab-whatsapp {
   position: fixed;
@@ -423,6 +455,12 @@ h1, h2, h3, p {
   .fab-whatsapp {
     right: 1rem;
     bottom: 1rem;
+  }
+}
+@media (max-width: 640px) {
+  .fab-whatsapp {
+    right: 16px;
+    bottom: 16px;
   }
 }
 /* Hide the floating button when the navy footer is on screen */

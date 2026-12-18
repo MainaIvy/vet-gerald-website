@@ -109,8 +109,10 @@ export default function Header({ currentPage }) {
           target="_blank"
           rel="noreferrer"
           className="fab-btn"
+          aria-label="WhatsApp Vet Gerald"
         >
-          <MessageCircle className="w-5 h-5" /> WhatsApp
+          <MessageCircle className="w-5 h-5" />
+          <span className="fab-text">WhatsApp</span>
         </a>
       </div>
 
@@ -163,7 +165,7 @@ export default function Header({ currentPage }) {
             </span>
           </Link>
 
-          <div className="header-right">
+          <div className="header-right flex-shrink-0">
           <div className="header-nav-links">
             <a
               href={linkFor('hero')}

@@ -269,7 +269,7 @@ export default function Landing() {
   const waMessage = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 
   return (
-    <div className="min-h-screen bg-[#FBF7EE] text-[#23221F]">
+    <div className="min-h-screen bg-[#FBF7EE] text-[#23221F] pb-20">
       <Header currentPage="landing" />
 
       <EmergencyStrip />
