@@ -1,7 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import {
-  Brush,
   MessageCircle,
   ShoppingCart,
   PawPrint,
@@ -19,6 +18,7 @@ import {
 import Header from '../components/Header'
 import EmergencyStrip from '../components/EmergencyStrip'
 import Footer from '../components/Footer'
+import { PRODUCTS, SHOW_PRICES } from '../data/products'
 
 const WHATSAPP_NUMBER = '254796000868'
 const PHONE_NUMBER = '+254796000868'
@@ -93,27 +93,6 @@ const HOUSE_CALL_STEPS = [
     title: 'Care and advice',
     body: 'Treatment, plus advice on what to do next.',
     icon: <Stethoscope className="w-7 h-7" />,
-  },
-]
-
-const SHOP_TEASER_PRODUCTS = [
-  {
-    key: 'collars',
-    name: 'Collars',
-    image: '/images/shop/collars.jpg',
-    icon: <CollarIcon className="w-12 h-12" />,
-  },
-  {
-    key: 'deshedders',
-    name: 'Dog deshedders',
-    image: '/images/shop/deshedders.jpg',
-    icon: <Brush className="w-12 h-12" />,
-  },
-  {
-    key: 'harness',
-    name: 'Harness',
-    image: '/images/shop/harness.jpg',
-    icon: <HarnessIcon className="w-12 h-12" />,
   },
 ]
 
@@ -246,27 +225,6 @@ function CatFoodIcon({ className }) {
   )
 }
 
-function CollarIcon({ className }) {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <path d="M8 8L20 8L14 18Z" stroke="#23221F" strokeWidth="2.5" strokeLinejoin="round" fill="none"/>
-      <circle cx="11" cy="11" r="1.5" fill="#23221F"/>
-      <circle cx="14" cy="14" r="1.5" fill="#23221F"/>
-      <circle cx="17" cy="11" r="1.5" fill="#23221F"/>
-    </svg>
-  )
-}
-function HarnessIcon({ className }) {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
-      <path d="M8 8L14 14L20 8" stroke="#23221F" strokeWidth="2.5" strokeLinejoin="round" fill="none"/>
-      <path d="M14 14L14 22" stroke="#23221F" strokeWidth="2.5" strokeLinecap="round" fill="none"/>
-      <circle cx="8" cy="8" r="2" stroke="#23221F" strokeWidth="2" fill="none"/>
-      <circle cx="20" cy="8" r="2" stroke="#23221F" strokeWidth="2" fill="none"/>
-    </svg>
-  )
-}
-
 export default function Landing() {
   const [activeSection, setActiveSection] = useState('hero')
   const [photoFailed, setPhotoFailed] = useState(false)
@@ -363,12 +321,13 @@ export default function Landing() {
             <ScrollReveal delay={400}>
               <div className="flex justify-center lg:justify-end relative">
                 <img
-                  src="/images/hero-dogs.jpg"
+                  src="/images/hero-dogs.webp"
                   alt="Three happy dogs playing together"
                   className="w-full max-w-lg h-auto lg:h-[560px] object-cover rounded-3xl shadow-2xl"
                   width="800"
                   height="600"
                   loading="eager"
+                  fetchpriority="high"
                   onLoad={(e) => {
                     const ph = e.target.parentElement.querySelector('.hero-photo-placeholder')
                     if (ph) ph.style.display = 'none'
@@ -405,12 +364,13 @@ export default function Landing() {
                 </div>
               ) : (
                 <img
-                  src="/images/gerald-2.jpg"
+                  src="/images/gerald-2.webp"
                   alt="Vet Gerald with a dog"
                   className="relative z-10 w-full aspect-[1/1] object-cover rounded-[2rem] shadow-2xl border-4 border-white"
                   width="400"
                   height="400"
                   loading="lazy"
+                  decoding="async"
                   onError={() => setPhotoFailed(true)}
                 />
               )}
@@ -564,8 +524,8 @@ export default function Landing() {
               <p className="text-[#5A544D] text-lg max-w-2xl mx-auto leading-relaxed">Collars, leashes, harnesses, brushes and food for your pets,</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {SHOP_TEASER_PRODUCTS.map((item) => (
-                <div key={item.key} className="card-premium p-6 flex flex-col">
+              {PRODUCTS.slice(0, 3).map((item) => (
+                <div key={item.id} className="card-premium p-6 flex flex-col">
                   <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-6 bg-[#E6EEF7] border border-[#E8E2D8] flex items-center justify-center">
                     <img
                       src={item.image}
@@ -574,19 +534,7 @@ export default function Landing() {
                       loading="lazy"
                       width="300"
                       height="300"
-                      onLoad={(e) => {
-                        const ph = e.target.parentElement.querySelector('.shop-photo-placeholder')
-                        if (ph) ph.style.display = 'none'
-                      }}
-                      onError={(e) => {
-                        e.target.style.display = 'none'
-                        const ph = e.target.parentElement.querySelector('.shop-photo-placeholder')
-                        if (ph) ph.style.display = 'flex'
-                      }}
                     />
-                    <div className="shop-photo-placeholder absolute inset-0 flex items-center justify-center text-[#14355E]" style={{ display: 'none' }}>
-                      {item.icon}
-                    </div>
                   </div>
                   <h3 className="text-lg font-bold text-[#14355E] mb-2">{item.name}</h3>
                   <a

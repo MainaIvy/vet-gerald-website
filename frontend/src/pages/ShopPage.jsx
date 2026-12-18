@@ -1,60 +1,18 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import {
-  Phone,
-  MapPin,
-  Clock,
   MessageCircle,
   ShoppingCart,
-  Menu,
-  X,
 } from 'lucide-react'
 import LogoMark from '../assets/vet-gerald-mark.svg'
 import Header from '../components/Header'
 import Footer from '../components/Footer'
 import EmergencyStrip from '../components/EmergencyStrip'
+import { PRODUCTS, SHOW_PRICES } from '../data/products'
 
 const WHATSAPP_NUMBER = '254796000868'
 
 const waMessage = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
-
-const SHOP_PRODUCTS = [
-  {
-    key: 'collars',
-    name: 'Collars',
-    price: 'KES 200.00',
-    description: 'Different collars for both large and small dogs.',
-    image: '/images/shop/collars.jpg',
-  },
-  {
-    key: 'dog-deshedders',
-    name: 'Dog deshedders',
-    price: 'KES 650.00',
-    description: 'Different deshedders from different coats of dogs.',
-    image: '/images/shop/deshedders.jpg',
-  },
-  {
-    key: 'pet-toys-accessories',
-    name: 'Pet toys and accessories',
-    price: 'KES 400.00',
-    description: 'All pet toys and accessories. Deshedders and nail clippers.',
-    image: undefined,
-  },
-  {
-    key: 'collar-with-leash',
-    name: 'Collar with Leash',
-    price: 'KES 1,000.00',
-    description: 'Strong and durable leash with collar.',
-    image: '/images/shop/leash.jpg',
-  },
-  {
-    key: 'harness',
-    name: 'Harness',
-    price: 'KES 1,100.00',
-    description: 'Strong harness adjustable with different sizes for dogs.',
-    image: '/images/shop/harness.jpg',
-  },
-]
 
 const ScrollReveal = ({ children, delay = 0 }) => {
   const ref = useRef(null)
@@ -96,10 +54,10 @@ export default function ShopPage() {
 
   // Set page title and meta description
   useEffect(() => {
-    document.title = 'Gerry\'s Pet Shop | Vet Gerald, The Animal Dr'
+    document.title = "Gerry's Pet Shop | Vet Gerald, The Animal Dr"
     const metaDesc = document.querySelector('meta[name="description"]')
     if (metaDesc) {
-      metaDesc.setAttribute('content', 'Gerry\'s Pet Shop — food and accessories for your pets, by Vet Gerald, The Animal Dr in Ndenderu. Order on WhatsApp.')
+      metaDesc.setAttribute('content', "Gerry's Pet Shop — food and accessories for your pets, by Vet Gerald, The Animal Dr in Ndenderu. Order on WhatsApp.")
     }
   }, [])
 
@@ -138,12 +96,13 @@ export default function ShopPage() {
             <ScrollReveal delay={200}>
               <div className="flex justify-center">
                 <img
-                  src="/images/shop/display.jpg"
+                  src="/images/shop/display.webp"
                   alt="Gerry's Pet Shop products on display"
                   className="w-full max-w-3xl h-auto object-cover rounded-3xl shadow-2xl border-4 border-white"
                   width="800"
                   height="400"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </ScrollReveal>
@@ -155,25 +114,20 @@ export default function ShopPage() {
           <ScrollReveal delay={200}>
             <div className="container">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                {SHOP_PRODUCTS.map((item, i) => (
-                  <div key={item.key} className="card-premium p-6 flex flex-col" style={{ animationDelay: `${i * 80}ms` }}>
-                    {item.image ? (
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="w-full h-48 object-cover rounded-2xl mb-6"
-                        loading="lazy"
-                        width="400"
-                        height="300"
-                      />
-                    ) : (
-                      <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-6 bg-[#FBF7EE] border border-[#E8E2D8] mx-auto">
-                        {item.icon}
-                      </div>
-                    )}
+                {PRODUCTS.map((item, i) => (
+                  <div key={item.id} className="card-premium p-6 flex flex-col" style={{ animationDelay: `${i * 80}ms` }}>
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      className="w-full h-48 object-cover rounded-2xl mb-6"
+                      loading="lazy"
+                      decoding="async"
+                      width="400"
+                      height="300"
+                    />
                     <h3 className="text-xl font-bold text-[#14355E] mb-3">{item.name}</h3>
-                    <p className="text-[#C9972B] font-bold text-base mb-2">{item.price}</p>
-                    <p className="text-[#5A544D] text-base mb-6 flex-1 leading-relaxed">{item.description}</p>
+                    {SHOW_PRICES && <p className="text-[#C9972B] font-bold text-base mb-2">KES {item.price.toLocaleString()}</p>}
+                    <p className="text-[#5A544D] text-base mb-6 flex-1 leading-relaxed">{item.shortDescription}</p>
                     <a
                       href={waMessage(`Hi Vet Gerald, I\u2019d like to order ${item.name}.`)}
                       className="inline-flex items-center justify-center gap-2 btn-gold w-full py-3.5 text-sm font-bold shadow-sm"
