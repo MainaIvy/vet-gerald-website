@@ -360,7 +360,7 @@ export default function Landing() {
               <div className="relative z-10 rounded-t-full overflow-hidden ring-2 ring-[#C9972B]/50 bg-white">
                 {photoFailed ? (
                   <div
-                    className="meet-photo-placeholder relative w-full aspect-[4/5] flex flex-col items-center justify-center gap-4 text-center px-6"
+                    className="meet-photo-placeholder relative w-full aspect-square flex flex-col items-center justify-center gap-4 text-center px-6"
                     role="img"
                     aria-label="Photo of Vet Gerald coming soon"
                   >
@@ -369,12 +369,12 @@ export default function Landing() {
                   </div>
                 ) : (
                   <img
-                    src="/images/gerald-2.webp"
-                    alt="Vet Gerald with a dog"
-                    className="w-full aspect-[4/5] object-cover object-center contrast-105 saturate-105"
-                    style={{ objectPosition: 'center 15%' }}
-                    width="400"
-                    height="500"
+                    src="/images/gerald-scrubs.jpg"
+                    alt="Vet Gerald, The Animal Dr, in his scrubs"
+                    className="w-full aspect-square object-cover object-center contrast-105 saturate-105"
+                    style={{ objectPosition: 'center 20%' }}
+                    width="1200"
+                    height="1200"
                     loading="lazy"
                     decoding="async"
                     onError={() => setPhotoFailed(true)}
