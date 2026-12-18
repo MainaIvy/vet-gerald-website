@@ -480,12 +480,16 @@ h1, h2, h3, p {
   left: 0;
   right: 0;
   height: 56px;
-  display: flex;
   background: #FBF7EE;
   border-top: 1px solid #E8E2D8;
   z-index: 1000;
   padding-bottom: env(safe-area-inset-bottom, 0);
   box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+}
+@media (max-width: 767px) {
+  .sticky-action-bar {
+    display: flex;
+  }
 }
 .action-btn {
   flex: 1;

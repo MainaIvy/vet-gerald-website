@@ -130,7 +130,7 @@ export default function Header({ currentPage }) {
       </div>
 
       {/* Sticky Action Bar (mobile only) */}
-      <div className="md:hidden sticky-action-bar">
+      <div className="block md:hidden sticky-action-bar">
         <a
           href={`tel:${PHONE_NUMBER}`}
           className="action-btn action-btn-call"
