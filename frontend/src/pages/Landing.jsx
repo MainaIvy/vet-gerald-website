@@ -208,8 +208,8 @@ function DogFoodIcon({ className }) {
     <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
       <rect width="14" height="18" x="7" y="6" rx="4" stroke="#8C8376" strokeWidth="2.5" fill="none"/>
       <path d="M7 6L14 2L21 6" stroke="#8C8376" strokeWidth="2.5" strokeLinejoin="round" fill="none"/>
-      <circle cx="11" cy="14" r="1.5" fill="#FBF7EE"/>
-      <circle cx="17" cy="14" r="1.5" fill="#FBF7EE"/>
+      <circle cx="11" cy="14" r="1.5" fill="#FFFDF8"/>
+      <circle cx="17" cy="14" r="1.5" fill="#FFFDF8"/>
     </svg>
   )
 }
@@ -219,8 +219,8 @@ function CatFoodIcon({ className }) {
       <rect width="14" height="18" x="7" y="6" rx="4" stroke="#8C8376" strokeWidth="2.5" fill="none"/>
       <path d="M7 6L14 2L21 6" stroke="#8C8376" strokeWidth="2.5" strokeLinejoin="round" fill="none"/>
       <path d="M12 12Q14 10 16 12" stroke="#8C8376" strokeWidth="2.5" fill="none"/>
-      <circle cx="13" cy="16" r="1.5" fill="#FBF7EE"/>
-      <circle cx="19" cy="16" r="1.5" fill="#FBF7EE"/>
+      <circle cx="13" cy="16" r="1.5" fill="#FFFDF8"/>
+      <circle cx="19" cy="16" r="1.5" fill="#FFFDF8"/>
     </svg>
   )
 }
@@ -269,22 +269,22 @@ export default function Landing() {
   const waMessage = (text) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`
 
   return (
-    <div className="min-h-screen bg-[#FBF7EE] text-[#23221F] pb-20 md:pb-0">
+    <div className="min-h-screen bg-[#F5F1E8] text-[#23221F] pb-20 md:pb-0">
       <Header currentPage="landing" />
 
       <EmergencyStrip />
 
       {/* Hero */}
-      <section id="hero" ref={el => sectionRefs.current.hero = el} className="px-4 pt-20 pb-14 bg-[#FBF7EE] relative overflow-hidden">
+      <section id="hero" ref={el => sectionRefs.current.hero = el} className="px-4 pt-20 pb-14 bg-[#F5F1E8] relative overflow-hidden">
         <div className="container max-w-6xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <ScrollReveal delay={200}>
               <div className="space-y-6">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#14355E] text-white text-xs font-bold mb-4 uppercase tracking-widest shadow-lg">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#23221F] text-white text-xs font-bold mb-4 uppercase tracking-widest shadow-lg">
                   <PawPrint className="w-3 h-3" aria-hidden="true" /> Veterinarian in Ndenderu
                 </div>
-                <h1 className="fluid-hero-title font-bold text-[#14355E] mb-6 tracking-tight leading-[1.1]">
-                  Your animals' doctor, right at your doorstep.
+                <h1 className="fluid-hero-title font-bold mb-6 tracking-tight leading-[1.1]">
+                  <span className="text-[#23221F]">Your animals' doctor,</span> <span className="text-[#8C8376]">right at your doorstep.</span>
                 </h1>
                 <p className="text-[#5A544D] text-lg lg:text-xl mb-8 max-w-xl leading-relaxed font-light">
                   House calls and clinic visits for your dogs and cats, plus emergency call-outs day and night.
@@ -292,7 +292,7 @@ export default function Landing() {
                 <div className="flex flex-col sm:flex-row gap-3 mb-4">
                   <a
                     href={waMessage('Hi Vet Gerald, I\u2019d like to book a house call.')}
-                    className="btn-gold px-6 py-4 text-lg font-bold w-full sm:w-auto shadow-xl text-center min-h-[48px]"
+                    className="btn-primary px-6 py-4 text-lg font-bold w-full sm:w-auto shadow-xl text-center min-h-[48px]"
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -300,7 +300,7 @@ export default function Landing() {
                   </a>
                   <a
                     href="/shop"
-                    className="btn-outline-navy-blue px-6 py-3 text-base font-bold w-full sm:w-auto shadow-lg text-center min-h-[48px]"
+                    className="btn-secondary px-6 py-3 text-base font-bold w-full sm:w-auto shadow-lg text-center min-h-[48px]"
                   >
                     Pet Shop
                   </a>
@@ -311,7 +311,7 @@ export default function Landing() {
                     href="https://share.google/oUHMptzoVYxF1vXX2"
                     target="_blank"
                     rel="noreferrer"
-                    className="badge badge-gold text-[#23221F] hover:underline"
+                    className="badge badge-sage text-[#23221F] hover:underline"
                   >
                     Rated 5.0 on Google
                   </a>
@@ -321,15 +321,16 @@ export default function Landing() {
             <ScrollReveal delay={400}>
               <div className="flex justify-center lg:justify-end relative">
                 <div className="relative w-full max-w-lg lg:max-w-md">
-                  <div className="absolute inset-0 bg-gradient-to-b from-[#14355E]/06 to-[#14355E]/08 rounded-3xl pointer-events-none" aria-hidden="true"></div>
+                  <div className="absolute inset-0 bg-[#23221F]/06 rounded-3xl pointer-events-none" aria-hidden="true"></div>
                   <img
-                    src="/images/hero-dogs.webp"
-                    alt="Three happy dogs playing together"
-                    className="relative w-full h-auto lg:h-[560px] max-h-[260px] lg:max-h-none object-cover object-center rounded-3xl border-2 border-[#C9972B] shadow-[0_20px_40px_-12px_rgba(20,53,94,0.25)] contrast-105 saturate-105"
+                    src="/images/hero-cat.jpg"
+                    alt="A ginger cat sitting by a window"
+                    className="relative w-full h-auto lg:h-[560px] max-h-[260px] lg:max-h-none object-cover object-center rounded-3xl shadow-[0_20px_40px_-12px_rgba(20,53,94,0.25)] contrast-105 saturate-105"
                     style={{ objectPosition: 'center 20%' }}
                     width="800"
                     height="600"
-                    loading="lazy"
+                    loading="eager"
+                    fetchPriority="high"
                     decoding="async"
                     onLoad={(e) => {
                       const ph = e.target.parentElement.querySelector('.hero-photo-placeholder')
@@ -341,8 +342,8 @@ export default function Landing() {
                       if (ph) ph.style.display = 'flex'
                     }}
                   />
-                  <div className="hero-photo-placeholder absolute inset-0 flex items-center justify-center bg-gradient-to-b from-[#E6EEF7] to-[#FBF7EE] rounded-3xl shadow-2xl" style={{ display: 'none' }}>
-                    <PawPrint className="w-24 h-24 text-[#2E6F95]" aria-hidden="true" />
+                  <div className="hero-photo-placeholder absolute inset-0 flex items-center justify-center bg-gradient-to-b from-[#FFFDF8] to-[#F5F1E8] rounded-3xl shadow-2xl" style={{ display: 'none' }}>
+                    <PawPrint className="w-24 h-24 text-[#8C8376]" aria-hidden="true" />
                   </div>
                 </div>
               </div>
@@ -356,7 +357,7 @@ export default function Landing() {
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-              <div className="absolute -bottom-8 -left-8 w-full h-full max-w-lg lg:max-w-none bg-[#E6EEF7] rounded-3xl -rotate-3 blur-2xl opacity-60" aria-hidden="true"></div>
+              <div className="absolute -bottom-8 -left-8 w-full h-full max-w-lg lg:max-w-none bg-[#FFFDF8] rounded-3xl -rotate-3 blur-2xl opacity-60" aria-hidden="true"></div>
               <div className="relative z-10 rounded-3xl overflow-hidden border-6 border-white shadow-2xl bg-white">
                 {photoFailed ? (
                   <div
@@ -364,8 +365,8 @@ export default function Landing() {
                     role="img"
                     aria-label="Photo of Vet Gerald coming soon"
                   >
-                    <PawPrint className="w-16 h-16 text-[#2E6F95]" aria-hidden="true" />
-                    <p className="text-[#14355E] font-semibold text-lg">Photo of Vet Gerald coming soon</p>
+                    <PawPrint className="w-16 h-16 text-[#8C8376]" aria-hidden="true" />
+                    <p className="text-[#23221F] font-semibold text-lg">Photo of Vet Gerald coming soon</p>
                   </div>
                 ) : (
                   <img
@@ -384,8 +385,8 @@ export default function Landing() {
             </div>
             <div>
               <PReveal>
-                <h2 className="meet-serif fluid-section-title font-semibold text-[#14355E] tracking-tight flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <PawPrint className="w-8 h-8 text-[#C9972B] shrink-0" aria-hidden="true" />
+                <h2 className="meet-serif fluid-section-title font-semibold text-[#23221F] tracking-tight flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <PawPrint className="w-8 h-8 text-[#8C8376] shrink-0" aria-hidden="true" />
                   <span>Meet Vet Gerald, <span className="whitespace-nowrap">The Animal Dr</span></span>
                 </h2>
               </PReveal>
@@ -413,7 +414,7 @@ export default function Landing() {
                 <div className="flex flex-col sm:flex-row flex-wrap gap-4 mt-8">
                   <a
                     href={waMessage('Hi Vet Gerald, I\u2019d like to book a house call.')}
-                    className="btn-navy-blue inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold shadow-lg rounded-full"
+                    className="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold shadow-lg rounded-full"
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -421,7 +422,7 @@ export default function Landing() {
                   </a>
                   <a
                     href={`tel:${PHONE_NUMBER}`}
-                    className="btn-gold inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold shadow-lg rounded-full"
+                    className="btn-primary inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-bold shadow-lg rounded-full"
                   >
                     Call Now
                   </a>
@@ -437,8 +438,8 @@ export default function Landing() {
         <div className="container">
           <PReveal>
             <div className="mb-12">
-              <h2 className="fluid-section-title font-bold text-[#14355E] tracking-tight flex flex-wrap items-center gap-x-3 gap-y-1">
-                <PawPrint className="w-8 h-8 text-[#C9972B] shrink-0" aria-hidden="true" />
+                <h2 className="fluid-section-title font-bold text-[#23221F] tracking-tight flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <PawPrint className="w-8 h-8 text-[#8C8376] shrink-0" aria-hidden="true" />
                 <span>Our Services</span>
               </h2>
               <p className="text-[#5A544D] text-lg mt-2">Prices depend on your pet and location. Message us for a quote.</p>
@@ -452,7 +453,7 @@ export default function Landing() {
                   <div className="service-icon">
                     {s.icon}
                   </div>
-                  <h3 className="text-xl font-bold text-[#14355E] mb-3">{s.name}</h3>
+                  <h3 className="text-xl font-bold text-[#23221F] mb-3">{s.name}</h3>
                   {s.label && <span className="service-label">{s.label}</span>}
                   <p className="text-[#5A544D] text-base leading-relaxed flex-1">{s.description}</p>
                   <a
@@ -474,7 +475,7 @@ export default function Landing() {
       <section id="house-calls" ref={el => sectionRefs.current['house-calls'] = el} className="house-calls-section section-light-blue">
         <div className="container max-w-6xl mx-auto">
           <div className="text-center mb-10">
-            <h2 className="fluid-section-title font-bold text-[#14355E] tracking-tight mb-2">House Calls</h2>
+            <h2 className="fluid-section-title font-bold text-[#23221F] tracking-tight mb-2">House Calls</h2>
             <p className="text-[#23221F] text-lg font-semibold">How it works</p>
           </div>
 
@@ -486,12 +487,12 @@ export default function Landing() {
                     <div className="house-call-circle">
                       {step.icon}
                     </div>
-                    <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#C9972B] flex items-center justify-center text-[#14355E] font-bold text-[10px] shadow-sm border border-white">
+                    <div className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-[#23221F] flex items-center justify-center text-[#23221F] font-bold text-[10px] shadow-sm border border-white">
                       {step.number}
                     </div>
                   </div>
                   <div className="house-call-card pt-14 pb-7 px-6 flex flex-col items-center text-center h-full">
-                    <h3 className="text-[20px] font-bold text-[#14355E] mb-2 leading-none">{step.title}</h3>
+                    <h3 className="text-[20px] font-bold text-[#23221F] mb-2 leading-none">{step.title}</h3>
                     <p className="text-[17px] text-[#23221F] leading-relaxed max-w-md">{step.body}</p>
                   </div>
                 </div>
@@ -505,7 +506,7 @@ export default function Landing() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href={waMessage('Hi Vet Gerald, I\u2019d like to book a house call.')}
-                className="btn-navy-blue px-8 py-3.5 text-base font-bold shadow-lg rounded-full"
+                className="btn-primary px-8 py-3.5 text-base font-bold shadow-lg rounded-full"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -513,7 +514,7 @@ export default function Landing() {
               </a>
               <a
                 href={`tel:${PHONE_NUMBER}`}
-                className="btn-gold px-8 py-3.5 text-base font-bold shadow-lg rounded-full"
+                className="btn-primary px-8 py-3.5 text-base font-bold shadow-lg rounded-full"
               >
                 Call Now
               </a>
@@ -527,13 +528,13 @@ export default function Landing() {
         <PReveal>
           <div className="container max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="fluid-section-title font-bold text-[#14355E] tracking-tight mb-3">Gerry's Pet Shop</h2>
+              <h2 className="fluid-section-title font-bold text-[#23221F] tracking-tight mb-3">Gerry's Pet Shop</h2>
               <p className="text-[#5A544D] text-lg max-w-2xl mx-auto leading-relaxed">Collars, leashes, harnesses, brushes and food for your pets,</p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {PRODUCTS.slice(0, 3).map((item) => (
                 <div key={item.id} className="card-premium p-6 flex flex-col">
-                  <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-6 bg-[#E6EEF7] border border-[#E8E2D8] flex items-center justify-center">
+                  <div className="relative w-full aspect-square rounded-2xl overflow-hidden mb-6 bg-[#FFFDF8] border border-[#E8E2D8] flex items-center justify-center">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -543,10 +544,10 @@ export default function Landing() {
                       height="300"
                     />
                   </div>
-                  <h3 className="text-lg font-bold text-[#14355E] mb-2">{item.name}</h3>
+                  <h3 className="text-lg font-bold text-[#23221F] mb-2">{item.name}</h3>
                   <a
                     href={waMessage(`Hi Vet Gerald, I'd like to order ${item.name} from Gerry's Pet Shop.`)}
-                    className="inline-flex items-center justify-center gap-2 btn-gold w-full py-3 text-sm font-bold shadow-sm"
+                    className="inline-flex items-center justify-center gap-2 btn-primary w-full py-3 text-sm font-bold shadow-sm"
                     target="_blank"
                     rel="noreferrer"
                   >
@@ -558,7 +559,7 @@ export default function Landing() {
             <div className="mt-8 text-center">
               <a
                 href="/shop"
-                className="inline-flex items-center justify-center gap-2 btn-gold min-h-[48px] px-10 py-3 text-base font-bold shadow-sm"
+                className="inline-flex items-center justify-center gap-2 btn-primary min-h-[48px] px-10 py-3 text-base font-bold shadow-sm"
               >
                 Visit the Pet Shop <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>

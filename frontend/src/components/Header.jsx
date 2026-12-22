@@ -158,7 +158,7 @@ export default function Header({ currentPage }) {
 
       {/* Mobile Menu */}
       <aside className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
-        <button onClick={closeMobileMenu} className="absolute top-4 right-4 flex items-center justify-center w-11 h-11 text-[#5A544D] hover:text-[#14355E]" aria-label="Close menu">
+        <button onClick={closeMobileMenu} className="absolute top-4 right-4 flex items-center justify-center w-11 h-11 text-[#5A544D] hover:text-[#23221F]" aria-label="Close menu">
           <X className="w-6 h-6" />
         </button>
         <nav className="space-y-4 mt-8">
@@ -181,14 +181,14 @@ export default function Header({ currentPage }) {
                   handleNavClick(item.section, e)
                 }
               }}
-              className={`w-full text-left py-3 px-2 text-lg font-medium transition ${isActive(item.section) ? 'text-[#14355E]' : 'text-[#5A544D] hover:text-[#14355E]'} min-h-[44px]`}
+              className={`w-full text-left py-3 px-2 text-lg font-medium transition ${isActive(item.section) ? 'text-[#23221F]' : 'text-[#5A544D] hover:text-[#23221F]'} min-h-[44px]`}
             >
               {item.label}
             </button>
           ))}
           <a
             href={`tel:${PHONE_NUMBER}`}
-            className="block w-full text-center py-4 px-4 text-lg font-bold text-[#FBF7EE] bg-[#14355E] rounded-xl mt-4 min-h-[48px] flex items-center justify-center gap-2"
+            className="block w-full text-center py-4 px-4 text-lg font-bold text-white bg-[#23221F] rounded-xl mt-4 min-h-[48px] flex items-center justify-center gap-2"
             aria-label="Call Now from menu"
           >
             <Phone className="w-5 h-5" aria-hidden="true" />
@@ -218,7 +218,7 @@ export default function Header({ currentPage }) {
 
       {/* Mobile Menu */}
       <aside className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
-        <button onClick={closeMobileMenu} className="absolute top-4 right-4 flex items-center justify-center w-11 h-11 text-[#5A544D] hover:text-[#14355E]" aria-label="Close menu">
+        <button onClick={closeMobileMenu} className="absolute top-4 right-4 flex items-center justify-center w-11 h-11 text-[#5A544D] hover:text-[#23221F]" aria-label="Close menu">
           <X className="w-6 h-6" />
         </button>
         <nav className="space-y-4 mt-8">
@@ -241,14 +241,14 @@ export default function Header({ currentPage }) {
                   handleNavClick(item.section, e)
                 }
               }}
-              className={`w-full text-left py-3 px-2 text-lg font-medium transition ${isActive(item.section) ? 'text-[#14355E]' : 'text-[#5A544D] hover:text-[#14355E]'} min-h-[44px]`}
+              className={`w-full text-left py-3 px-2 text-lg font-medium transition ${isActive(item.section) ? 'text-[#23221F]' : 'text-[#5A544D] hover:text-[#23221F]'} min-h-[44px]`}
             >
               {item.label}
             </button>
           ))}
           <a
             href={`tel:${PHONE_NUMBER}`}
-            className="block w-full text-center py-4 px-4 text-lg font-bold text-[#FBF7EE] bg-[#14355E] rounded-xl mt-4 min-h-[48px] flex items-center justify-center gap-2"
+            className="block w-full text-center py-4 px-4 text-lg font-bold text-white bg-[#23221F] rounded-xl mt-4 min-h-[48px] flex items-center justify-center gap-2"
             aria-label="Call Now from menu"
           >
             <Phone className="w-5 h-5" aria-hidden="true" />
@@ -314,17 +314,17 @@ export default function Header({ currentPage }) {
             </a>
           </div>
 
-          <a
-            href={waMessage('Hi Vet Gerald, I\u2019d like to book a house call.')}
-            className="header-whatsapp-btn inline-flex items-center gap-2 btn-gold px-5 text-sm font-bold shadow-sm whitespace-nowrap"
-            target="_blank"
-            rel="noreferrer"
-          >
+              <a
+                href={waMessage('Hi Vet Gerald, I\u2019d like to book a house call.')}
+                className="header-whatsapp-btn inline-flex items-center gap-2 btn-primary px-5 text-sm font-bold shadow-sm whitespace-nowrap"
+                target="_blank"
+                rel="noreferrer"
+              >
             <MessageCircle className="w-4 h-4" /> Book on WhatsApp
           </a>
 
           <button
-            className="header-hamburger text-[#5A544D] hover:text-[#14355E]"
+            className="header-hamburger text-[#5A544D] hover:text-[#23221F]"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}

@@ -66,22 +66,22 @@ export default function ShopPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBF7EE] text-[#23221F] pb-20 md:pb-0">
+    <div className="min-h-screen bg-[#F5F1E8] text-[#23221F] pb-20 md:pb-0">
       <Header currentPage="shop" />
       <EmergencyStrip />
 
       <main>
         {/* Page header */}
-        <section className="px-4 pt-20 pb-10 bg-[#FBF7EE]">
+        <section className="px-4 pt-20 pb-10 bg-[#F5F1E8]">
           <div className="container max-w-6xl mx-auto">
             <div className="flex items-center gap-3 mb-6">
-              <Link to="/" onClick={scrollToTop} className="inline-flex items-center min-h-[44px] text-[#2E6F95] text-sm font-medium hover:underline">
+              <Link to="/" onClick={scrollToTop} className="inline-flex items-center min-h-[44px] text-[#8C8376] text-sm font-medium hover:underline">
                 ← Back to Home
               </Link>
             </div>
             <ScrollReveal delay={200}>
               <div className="space-y-4">
-                <h1 className="fluid-page-title font-bold text-[#14355E] tracking-tight mb-3">Gerry's Pet Shop</h1>
+                <h1 className="fluid-page-title font-bold text-[#23221F] tracking-tight mb-3">Gerry's Pet Shop</h1>
                 <p className="text-[#5A544D] text-lg lg:text-xl max-w-2xl leading-relaxed">
                   Everything for your pets, by Vet Gerald, The Animal Dr. Order on WhatsApp.
                 </p>
@@ -91,7 +91,7 @@ export default function ShopPage() {
         </section>
 
         {/* Shop banner */}
-        <section className="px-4 pt-0 pb-16 bg-[#FBF7EE]">
+        <section className="px-4 pt-0 pb-16 bg-[#F5F1E8]">
           <div className="container max-w-6xl mx-auto">
             <ScrollReveal delay={200}>
               <div className="flex justify-center">
@@ -125,12 +125,12 @@ export default function ShopPage() {
                       width="400"
                       height="300"
                     />
-                    <h3 className="text-lg font-bold text-[#14355E] mb-2">{item.name}</h3>
-                    {SHOW_PRICES && <p className="text-[#C9972B] font-bold text-sm mb-2">KES {item.price.toLocaleString()}</p>}
+                    <h3 className="text-lg font-bold text-[#23221F] mb-2">{item.name}</h3>
+                    {SHOW_PRICES && <p className="text-[#8C8376] font-bold text-sm mb-2">KES {item.price.toLocaleString()}</p>}
                     <p className="text-[#5A544D] text-sm mb-4 flex-1 leading-relaxed">{item.shortDescription}</p>
                     <a
                       href={waMessage(`Hi Vet Gerald, I\u2019d like to order ${item.name}.`)}
-                      className="inline-flex items-center justify-center gap-2 btn-gold w-full py-3 text-sm font-bold shadow-sm min-h-[44px]"
+                      className="inline-flex items-center justify-center gap-2 btn-primary w-full py-3 text-sm font-bold shadow-sm min-h-[44px]"
                       target="_blank"
                       rel="noreferrer"
                     >
@@ -144,17 +144,17 @@ export default function ShopPage() {
         </section>
 
         {/* Can't find what you need? */}
-        <section className="px-4 pt-12 pb-8 bg-[#FBF7EE]">
+        <section className="px-4 pt-12 pb-8 bg-[#F5F1E8]">
           <div className="container max-w-6xl mx-auto">
             <div className="card-premium p-8 rounded-3xl">
               <div className="flex items-center gap-3 mb-4">
-                <MessageCircle className="w-6 h-6 text-[#14355E]" aria-hidden="true" />
-                <h3 className="text-xl font-bold text-[#14355E]">Can't find what you need?</h3>
+                <MessageCircle className="w-6 h-6 text-[#23221F]" aria-hidden="true" />
+                <h3 className="text-xl font-bold text-[#23221F]">Can't find what you need?</h3>
               </div>
               <p className="text-[#5A544D] text-base mb-6">Message us on WhatsApp and we'll help you find the right product for your pet.</p>
               <a
                 href={waMessage('Hi Vet Gerald, I\u2019m looking for a product from Gerry\'s Pet Shop. Can you help me?')}
-                className="btn-navy-blue w-full py-3.5 text-sm font-bold shadow-sm text-center"
+                className="btn-primary w-full py-3.5 text-sm font-bold shadow-sm text-center"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -165,14 +165,14 @@ export default function ShopPage() {
         </section>
 
         {/* Feeding advice */}
-        <section className="px-4 pt-8 pb-16 bg-[#E6EEF7]">
+        <section className="px-4 pt-8 pb-16 bg-[#FFFDF8]">
           <div className="container max-w-6xl mx-auto">
             <div className="card-premium p-8 rounded-3xl text-center">
-              <h3 className="text-xl font-bold text-[#14355E] mb-3">Need advice on what to feed your pet?</h3>
+              <h3 className="text-xl font-bold text-[#23221F] mb-3">Need advice on what to feed your pet?</h3>
               <p className="text-[#5A544D] text-base mb-6">Ask Vet Gerald about the best food for your dog, cat or farm animal.</p>
               <a
                 href={waMessage('Hi Vet Gerald, I need advice on what to feed my pet. Can you help?')}
-                className="btn-gold px-6 py-3.5 text-sm font-bold shadow-sm"
+                className="btn-secondary px-6 py-3.5 text-sm font-bold shadow-sm"
                 target="_blank"
                 rel="noreferrer"
               >

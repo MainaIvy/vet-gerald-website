@@ -10,23 +10,23 @@ const formattedPhone = '+254 796 000868'
 
 export default function Footer({ id = 'contact' }) {
   return (
-    <footer id={id} className="pt-10 pb-20 bg-[#14355E] text-[#FBF7EE] relative overflow-hidden">
+    <footer id={id} className="pt-10 pb-20 bg-[#23221F] text-white relative overflow-hidden">
       <div className="container max-w-6xl mx-auto">
-        {/* Final call to action: rounded gold card (normal block, no overlap) */}
-        <div className="final-cta rounded-[2rem] border-2 border-[#C9972B] px-6 py-6 shadow-xl mb-8">
+        {/* Final call to action: rounded charcoal card (normal block, no overlap) */}
+        <div className="final-cta rounded-[2rem] border-2 border-[#23221F] px-6 py-6 shadow-xl mb-8">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-8 text-center lg:text-left">
             <div>
-              <h2 className="text-[#14355E] text-xl lg:text-[24px] font-bold tracking-tight mb-1 lg:mb-0">
+              <h2 className="text-[#23221F] text-xl lg:text-[24px] font-bold tracking-tight mb-1 lg:mb-0">
                 Is your pet not feeling well?
               </h2>
-              <p className="text-[#14355E] text-base font-medium mt-1 lg:mt-0">
+              <p className="text-[#23221F] text-base font-medium mt-1 lg:mt-0">
                 Message Vet Gerald on WhatsApp. Day or night, I'm here.
               </p>
             </div>
             <div className="w-full lg:w-auto flex flex-col sm:flex-row gap-3 justify-center lg:justify-end flex-shrink-0">
               <a
                 href={waMessage('Hi Vet Gerald, I need help with my pet.')}
-                className="cta-btn-navy w-full sm:w-auto min-h-[44px] whitespace-nowrap flex-shrink-0"
+                className="cta-btn-white w-full sm:w-auto min-h-[44px] whitespace-nowrap flex-shrink-0"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -45,8 +45,8 @@ export default function Footer({ id = 'contact' }) {
             <div className="flex items-center gap-3">
               <img src={LogoMark} alt="Vet Gerald logo" className="w-10 h-10 shrink-0" />
               <span className="header-brand-text">
-                <span className="block font-heading font-bold text-xl tracking-tight text-[#FBF7EE] whitespace-nowrap">Vet Gerald</span>
-                <span className="block font-heading text-sm text-[#C9972B] whitespace-nowrap">The Animal Dr at your service</span>
+                <span className="block font-heading font-bold text-xl tracking-tight text-white whitespace-nowrap">Vet Gerald</span>
+                <span className="block font-heading text-sm text-[#8C8376] whitespace-nowrap">The Animal Dr at your service</span>
               </span>
             </div>
             <p className="text-base leading-relaxed text-[#D4D4D4]">Home visits and care for dogs and cats in Ndenderu, day and night.</p>
@@ -56,28 +56,28 @@ export default function Footer({ id = 'contact' }) {
             <div className="footer-contact-row">
               <span className="footer-icon-circle"><Phone className="w-5 h-5" aria-hidden="true" /></span>
               <div>
-                <p className="text-sm font-bold text-[#FBF7EE]">Phone</p>
+                <p className="text-sm font-bold text-white">Phone</p>
                 <a href={`tel:${PHONE_NUMBER}`} className="footer-contact-value whitespace-nowrap">{formattedPhone}</a>
               </div>
             </div>
             <div className="footer-contact-row">
               <span className="footer-icon-circle"><MessageCircle className="w-5 h-5" aria-hidden="true" /></span>
               <div>
-                <p className="text-sm font-bold text-[#FBF7EE]">WhatsApp</p>
+                <p className="text-sm font-bold text-white">WhatsApp</p>
                 <a href={waMessage('Hi Vet Gerald, I have a question.')} className="footer-contact-value whitespace-nowrap">{formattedPhone}</a>
               </div>
             </div>
             <div className="footer-contact-row">
               <span className="footer-icon-circle"><MapPin className="w-5 h-5" aria-hidden="true" /></span>
               <div>
-                <p className="text-sm font-bold text-[#FBF7EE]">Location</p>
+                <p className="text-sm font-bold text-white">Location</p>
                 <p className="footer-contact-value whitespace-nowrap">Ndenderu</p>
               </div>
             </div>
             <div className="footer-contact-row">
               <span className="footer-icon-circle"><Clock className="w-5 h-5" aria-hidden="true" /></span>
               <div>
-                <p className="text-sm font-bold text-[#FBF7EE]">Hours</p>
+                <p className="text-sm font-bold text-white">Hours</p>
                 <p className="footer-contact-value whitespace-nowrap">Open 24 hours</p>
               </div>
             </div>
@@ -86,10 +86,10 @@ export default function Footer({ id = 'contact' }) {
           <div className="space-y-4">
             <div className="flex items-center gap-1" aria-label="Rated 5.0 out of 5 on Google">
               {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="w-5 h-5 fill-[#C9972B] text-[#C9972B]" aria-hidden="true" />
+                <Star key={i} className="w-5 h-5 fill-[#8C8376] text-[#8C8376]" aria-hidden="true" />
               ))}
             </div>
-            <p className="mt-3 text-base text-[#FBF7EE]">Rated 5.0 on Google</p>
+            <p className="mt-3 text-base text-white">Rated 5.0 on Google</p>
             <a
               href="https://share.google/oUHMptzoVYxF1vXX2"
               className="footer-review-btn mt-4"
