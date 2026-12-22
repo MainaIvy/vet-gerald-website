@@ -357,7 +357,6 @@ export default function Landing() {
         <div className="container">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
-              <div className="absolute -bottom-8 -left-8 w-full h-full max-w-lg lg:max-w-none bg-[#FFFDF8] rounded-3xl -rotate-3 blur-2xl opacity-60" aria-hidden="true"></div>
               <div className="relative z-10 rounded-3xl overflow-hidden border-6 border-white shadow-2xl bg-white">
                 {photoFailed ? (
                   <div
@@ -373,7 +372,7 @@ export default function Landing() {
                     src="/images/gerald-scrubs.jpg"
                     alt="Vet Gerald, The Animal Dr, in his scrubs"
                     className="w-full aspect-square lg:aspect-[4/5] object-cover object-center contrast-105 saturate-105"
-                    style={{ objectPosition: 'center 20%' }}
+                    style={{ objectPosition: 'center 12%' }}
                     width="1200"
                     height="1500"
                     loading="lazy"
@@ -385,13 +384,13 @@ export default function Landing() {
             </div>
             <div>
               <PReveal>
-                <h2 className="meet-serif fluid-section-title font-semibold text-[#23221F] tracking-tight flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <PawPrint className="w-8 h-8 text-[#8C8376] shrink-0" aria-hidden="true" />
+                <h2 className="meet-serif fluid-section-title font-semibold text-[#23221F] tracking-tight leading-tight flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <PawPrint className="w-10 h-10 text-[#8C8376] shrink-0" aria-hidden="true" />
                   <span>Meet Vet Gerald, <span className="whitespace-nowrap">The Animal Dr</span></span>
                 </h2>
               </PReveal>
               <PReveal delay={120}>
-                <p className="meet-opening mt-4">Hi, I'm Vet Gerald.</p>
+                <p className="meet-opening mt-4" style={{ color: '#6B6358' }}>Hi, I'm Vet Gerald.</p>
               </PReveal>
               <div className="meet-body mt-7 space-y-6">
                 <PReveal delay={200}>

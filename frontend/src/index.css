@@ -80,9 +80,9 @@ h1, h2, h3, p {
 .fluid-section-title { font-size: clamp(1.85rem, 5.5vw, 3rem); }
 .fluid-page-title { font-size: clamp(2.1rem, 8vw, 3.75rem); }
 
-/* Meet Vet Gerald section: calm gradient, serif heading/opening, script signature */
+/* Meet Vet Gerald section: calm cream background, serif heading/opening, script signature */
 .meet-section {
-  background: linear-gradient(180deg, var(--bg) 0%, #EDF3F9 55%, var(--bg-alt) 100%);
+  background: var(--bg-alt);
 }
 .meet-serif {
   font-family: 'Lora', Georgia, serif;
